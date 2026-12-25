@@ -4,7 +4,7 @@
   "lang": "ru",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fbfbfd",
-  "theme_color": "#0d4fa8",
+  "background_color": "#fbfaf7",
+  "theme_color": "#07343a",
   "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

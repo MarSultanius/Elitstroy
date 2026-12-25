@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Host: https://elitstroy-aktobe.kz
 Sitemap: https://elitstroy-aktobe.kz/sitemap.xml
