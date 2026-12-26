@@ -1,4 +1,4 @@
-"""Собирает страницы направлений, подвал, 404 и sitemap.xml из index.html. Запуск: python tools/build.py"""
+"""Собирает страницы направлений, подвал, 404, sitemap.xml и llms.txt из index.html. Запуск: python tools/build.py"""
 import json, re
 from datetime import date
 from pathlib import Path
@@ -88,4 +88,19 @@ for cat, (slug, image, name, h1, title, desc, intro) in PAGES.items():
 urls = [U + '/'] + [f'{U}/{p[0]}/' for p in PAGES.values()]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{date.today()}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8', newline='\n')
+(ROOT / 'llms.txt').write_text(f'''# Элитстройсервис-Актобе (Элитстрой)
+
+> ТОО «Элитстройсервис-Актобе» — строительная компания в Актобе (Казахстан), генеральный подрядчик с 2001 года. Строит школы, детские сады, жилые и общественные здания, сети водоснабжения и канализации.
+
+- Лицензия: № 008053 от 29.01.2002
+- Где работает: Актюбинская и Костанайская области
+- Объектов в портфолио на сайте: {len(items)}
+- Адрес: г. Актобе, ул. Гастелло, 14
+- Телефон и WhatsApp: +7 708 989 78 96, офис: +7 (7132) 40-14-77
+- Email: essa-aktobe@mail.ru
+
+## Страницы
+
+- [Главная]({U}/): о компании, услуги, все сданные объекты, контакты
+''' + ''.join(f"- [{p[3]}]({U}/{p[0]}/): {p[6].format(n=sum(i[0] == c for i in items))}\n" for c, p in PAGES.items()), encoding='utf-8', newline='\n')
 print('Готово:', len(urls), 'страниц,', len(items), 'объектов')
